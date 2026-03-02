@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iqra Noor-e-Wahi Online Academy | Jamia Tul Mustafa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .online-hero {
+            background: linear-gradient(rgba(10, 54, 34, 0.9), rgba(10, 54, 34, 0.95)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 180px 0 100px;
+            color: white;
+            text-align: center;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-light);
+            color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(10, 54, 34, 0.1);
+        }
+
+        .course-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-price {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        .course-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-details {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+        }
+
+        .course-details li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .course-details li i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .portal-link-box {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            text-decoration: none;
+            height: 100%;
+        }
+
+        .portal-link-box:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(10, 54, 34, 0.3);
+        }
+
+        .portal-link-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <!-- Hero Section -->
+    <section class="online-hero">
+        <div class="container">
+            <span class="arabic-text reveal reveal-up delay-100"
+                style="color: var(--secondary-color); font-size: 3rem; display: block; margin-bottom: 10px;">اقراء نورِ
+                وحی آن لائن اکیڈمی</span>
+            <h1 class="reveal reveal-up delay-200" style="font-size: 3.5rem; margin-bottom: 20px;">Iqra Noor-e-Wahi
+                Online Academy</h1>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 0 auto 30px; font-size: 1.2rem; color: rgba(255,255,255,0.8);">
+                Empowering women globally with authentic Islamic knowledge through our secure, flexible, and fully
+                managed online learning platform.</p>
+            <div class="reveal reveal-up delay-400">
+                <a href="#courses" class="btn btn-primary btn-glow" style="margin-right: 15px;">Explore Courses</a>
+                <a href="#portal" class="btn btn-outline" style="border-color: white; color: white;">Student Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2>Why Choose Iqra Online?</h2>
+                <p>Designed exclusively for women to learn effectively from anywhere in the world.</p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px;">
+                <div class="feature-item reveal reveal-up delay-100">
+                    <div class="feature-icon"><i class="fas fa-female"></i></div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Women Friendly</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">A 100% women-only secure academic
+                        environment taught by qualified female scholars.</p>
+                </div>
+                <div class="feature-item reveal reveal-up delay-200">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Global Access</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Learn from any country, anytime. Breaking
+                        geographical barriers for Islamic education.</p>
+                </div>
+                <div class="feature-item reveal reveal-up delay-300">
+                    <div class="feature-icon"><i class="fas fa-video"></i></div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Live & Recorded</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Interactive live sessions with access to
+                        recorded lectures for revision and missed classes.</p>
+                </div>
+                <div class="feature-item reveal reveal-up delay-400">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Flexible Timing</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Schedules designed to accommodate working
+                        women, mothers, and students alike.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" style="background-color: var(--primary-light); color: white; padding: 100px 0;">
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2 style="color: white;">Our Online Courses</h2>
+                <p style="color: rgba(255,255,255,0.8);">Comprehensive programs structured for varying levels of
+                    expertise.</p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 50px;">
+
+                <!-- Dars-e-Nizami -->
+                <div class="course-card reveal reveal-up delay-100">
+                    <div class="course-header">
+                        <h3>Dars-e-Nizami</h3>
+                        <div class="course-price">₹1500 / mo</div>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-details">
+                            <li><i class="fas fa-calendar-alt"></i> <strong>Duration:</strong> 6 Years</li>
+                            <li><i class="fas fa-layer-group"></i> <strong>Level:</strong> Advanced (Aalimiyyat)</li>
+                            <li><i class="fas fa-certificate"></i> <strong>Certification:</strong> Full Aalima Degree
+                            </li>
+                        </ul>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">Complete
+                            classical Islamic scholarship curriculum tailored for an online format.</p>
+                        <a href="admission.html" class="btn btn-outline"
+                            style="text-align: center; color: var(--primary-color); border-color: var(--primary-color);">Enroll
+                            Now</a>
+                    </div>
+                </div>
+
+                <!-- Tajweed -->
+                <div class="course-card reveal reveal-up delay-200">
+                    <div class="course-header">
+                        <h3>Tajweed Course</h3>
+                        <div class="course-price">₹800 / mo</div>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-details">
+                            <li><i class="fas fa-calendar-alt"></i> <strong>Duration:</strong> 1 Year</li>
+                            <li><i class="fas fa-layer-group"></i> <strong>Level:</strong> Beginner to Intermediate</li>
+                            <li><i class="fas fa-certificate"></i> <strong>Certification:</strong> Tajweed Certificate
+                            </li>
+                        </ul>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">Master the
+                            foundational rules of Quranic recitation with correct Makharij.</p>
+                        <a href="admission.html" class="btn btn-outline"
+                            style="text-align: center; color: var(--primary-color); border-color: var(--primary-color);">Enroll
+                            Now</a>
+                    </div>
+                </div>
+
+                <!-- Qirat -->
+                <div class="course-card reveal reveal-up delay-300">
+                    <div class="course-header">
+                        <h3>Qirat Course</h3>
+                        <div class="course-price">₹1000 / mo</div>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-details">
+                            <li><i class="fas fa-calendar-alt"></i> <strong>Duration:</strong> 2 Years</li>
+                            <li><i class="fas fa-layer-group"></i> <strong>Level:</strong> Advanced (Post-Tajweed)</li>
+                            <li><i class="fas fa-certificate"></i> <strong>Certification:</strong> Qariat Degree</li>
+                        </ul>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">
+                            Specialized training in the melodious recitation styles and variant readings.</p>
+                        <a href="admission.html" class="btn btn-outline"
+                            style="text-align: center; color: var(--primary-color); border-color: var(--primary-color);">Enroll
+                            Now</a>
+                    </div>
+                </div>
+
+                <!-- Aqaid -->
+                <div class="course-card reveal reveal-up delay-100">
+                    <div class="course-header" style="background: var(--primary-dark);">
+                        <h3>Aqaid Course</h3>
+                        <div class="course-price">₹500 / mo</div>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-details">
+                            <li><i class="fas fa-calendar-alt"></i> <strong>Duration:</strong> 6 Months</li>
+                            <li><i class="fas fa-layer-group"></i> <strong>Level:</strong> Fundamental</li>
+                            <li><i class="fas fa-certificate"></i> <strong>Certification:</strong> Short Course Cert.
+                            </li>
+                        </ul>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">Essential
+                            Islamic beliefs (Aqaid of Ahle-Sunnat) required for every Muslimah.</p>
+                        <a href="admission.html" class="btn btn-outline"
+                            style="text-align: center; color: var(--primary-color); border-color: var(--primary-color);">Enroll
+                            Now</a>
+                    </div>
+                </div>
+
+                <!-- Kids Islamic -->
+                <div class="course-card reveal reveal-up delay-200">
+                    <div class="course-header" style="background: var(--primary-dark);">
+                        <h3>Kids Islamic Basics</h3>
+                        <div class="course-price">₹600 / mo</div>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-details">
+                            <li><i class="fas fa-calendar-alt"></i> <strong>Duration:</strong> Ongoing</li>
+                            <li><i class="fas fa-layer-group"></i> <strong>Level:</strong> Kids (Ages 5-12)</li>
+                            <li><i class="fas fa-certificate"></i> <strong>Certification:</strong> Progress Reports</li>
+                        </ul>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">Engaging
+                            classes for children covering basic Duas, Nazra Quran, and Islamic manners.</p>
+                        <a href="admission.html" class="btn btn-outline"
+                            style="text-align: center; color: var(--primary-color); border-color: var(--primary-color);">Enroll
+                            Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Portal Section -->
+    <section id="portal" style="padding: 80px 0;">
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2>Online Student Portal</h2>
+                <p>Everything you need for your academic journey in one dedicated dashboard.</p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 50px;">
+                <a href="student-portal.html" class="portal-link-box reveal reveal-up delay-100">
+                    <div class="portal-link-icon"><i class="fas fa-sign-in-alt"></i></div>
+                    <div>
+                        <h4 style="margin: 0 0 5px; font-size: 1.2rem;">Secure Login</h4>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Access your personalized dashboard.</p>
+                    </div>
+                </a>
+                <div class="portal-link-box reveal reveal-up delay-200">
+                    <div class="portal-link-icon"><i class="fas fa-video"></i></div>
+                    <div>
+                        <h4 style="margin: 0 0 5px; font-size: 1.2rem;">Live Classes</h4>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Direct Zoom/Meet links for live sessions.
+                        </p>
+                    </div>
+                </div>
+                <div class="portal-link-box reveal reveal-up delay-300">
+                    <div class="portal-link-icon"><i class="fas fa-play-circle"></i></div>
+                    <div>
+                        <h4 style="margin: 0 0 5px; font-size: 1.2rem;">Recorded Lectures</h4>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Library of missed or previous classes.
+                        </p>
+                    </div>
+                </div>
+                <div class="portal-link-box reveal reveal-up delay-100">
+                    <div class="portal-link-icon"><i class="fas fa-file-upload"></i></div>
+                    <div>
+                        <h4 style="margin: 0 0 5px; font-size: 1.2rem;">Assignments</h4>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Upload homework and track progress.</p>
+                    </div>
+                </div>
+                <div class="portal-link-box reveal reveal-up delay-200">
+                    <div class="portal-link-icon"><i class="fas fa-tasks"></i></div>
+                    <div>
+                        <h4 style="margin: 0 0 5px; font-size: 1.2rem;">Quiz System</h4>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Online MCQs and subjective tests.</p>
+                    </div>
+                </div>
+                <div class="portal-link-box reveal reveal-up delay-300">
+                    <div class="portal-link-icon"><i class="fas fa-award"></i></div>
+                    <div>
+                        <h4 style="margin: 0 0 5px; font-size: 1.2rem;">Certificates</h4>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Auto generation of course certificates.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-color);">Current Students</p>
+                <a href="student-portal.html" class="btn btn-primary btn-glow"
+                    style="padding: 15px 40px; font-size: 1.1rem;">Login to Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="footer-links reveal reveal-up delay-200">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="jamia.html">Jamia (Offline)</a></li>
+                    <li><a href="hostel.html">Hostel</a></li>
+                    <li><a href="iqra-online.html">Iqra Online</a></li>
+                    <li><a href="admission.html">Admissions</a></li>
+                </ul>
+            </div>
+            <p style="margin-top: 30px;">&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

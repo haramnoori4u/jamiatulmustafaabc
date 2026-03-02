@@ -1,0 +1,445 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            margin-bottom: 5px;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .sidebar-menu a i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Dashboard Cards */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(10, 54, 34, 0.1);
+            color: var(--primary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--text-main);
+        }
+
+        .stat-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+            font-family: var(--font-english-main);
+        }
+
+        /* Sections Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Login Overlay (Mockup for unauthenticated state) */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(10, 54, 34, 0.9), rgba(4, 31, 17, 0.9)), url('https://images.unsplash.com/photo-1590076215667-87ebdd6db09b?auto=format&fit=crop&q=80') center/cover;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Progress bars */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #eee;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        /* Assignment item */
+        .assignment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .assignment-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MOCK LOGIN OVERLAY -->
+    <div class="login-overlay" id="login-screen">
+        <div class="login-box reveal reveal-up active">
+            <h2 class="arabic-text" style="color: var(--secondary-color); font-size: 2.5rem; margin-bottom: 10px;">
+                خوش آمدید</h2>
+            <h3 style="color: var(--primary-color); margin-bottom: 30px; font-family: var(--font-english-heading);">
+                Student Portal Login</h3>
+
+            <form onsubmit="event.preventDefault(); document.getElementById('login-screen').style.display='none';">
+                <div class="form-group" style="text-align: left;">
+                    <label class="form-label">Registration Number</label>
+                    <input type="text" class="form-control" value="JMBR-2024-001" required>
+                </div>
+                <div class="form-group" style="text-align: left; margin-bottom: 30px;">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" value="password123" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Secure Login</button>
+            </form>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-light);"><a href="index.html"><i
+                        class="fas fa-arrow-left"></i> Back to Main Website</a></p>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD (Visible after login) -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2 class="arabic-text" style="color: var(--secondary-color); font-size: 1.8rem; margin-bottom: 5px;">
+                    جامعۃ المصطفیٰ</h2>
+                <p style="font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Student Dashboard</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="active"><i class="fas fa-home"></i> Overview</a>
+                <a href="#"><i class="fas fa-book-open"></i> My Courses</a>
+                <a href="#"><i class="fas fa-calendar-check"></i> Attendance</a>
+                <a href="fee.html"><i class="fas fa-receipt"></i> Fee Management</a>
+                <a href="#"><i class="fas fa-tasks"></i> Assignments</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Results & Progress</a>
+                <a href="#"><i class="fas fa-video"></i> Live Classes Link</a>
+                <a href="index.html" style="margin-top: 50px; color: #ff6b6b;"><i class="fas fa-sign-out-alt"></i>
+                    Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="main-content">
+
+            <!-- Top Nav -->
+            <div class="top-nav reveal reveal-up delay-100">
+                <div>
+                    <h2
+                        style="color: var(--primary-color); margin: 0; font-family: var(--font-english-main); font-weight: 600; font-size: 1.5rem;">
+                        Welcome back, Fatima!</h2>
+                    <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">Dars-e-Nizami (Year 3) | Roll No:
+                        405</p>
+                </div>
+                <div class="user-profile">
+                    <span class="badge badge-gold">Active Student</span>
+                    <div class="user-avatar">FA</div>
+                </div>
+            </div>
+
+            <!-- Stat Grid -->
+            <div class="stat-grid reveal reveal-up delay-200">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3>92%</h3>
+                        <p>Total Attendance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--secondary-color); background: rgba(212, 175, 55, 0.1);">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>8</h3>
+                        <p>Active Subjects</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #2D3E50; background: rgba(45, 62, 80, 0.1);"><i
+                            class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>A+</h3>
+                        <p>Last Term Grade</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid reveal reveal-up delay-300">
+
+                <!-- Left Column -->
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+
+                    <!-- Subject Progress -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Current Term Progress</h3>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500;">
+                                <span>Tafseer-e-Jalalayn</span>
+                                <span style="color: var(--primary-color);">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500;">
+                                <span>Hidayah (Fiqh)</span>
+                                <span style="color: var(--primary-color);">80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500;">
+                                <span>Mishkat Al-Masabih</span>
+                                <span style="color: var(--primary-color);">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pending Assignments -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Pending Assignments</h3>
+                            <a href="#" style="font-size: 0.9rem; color: var(--secondary-color);">View All</a>
+                        </div>
+
+                        <div class="assignment-item">
+                            <div>
+                                <h4 style="font-size: 1rem; color: var(--text-main); margin-bottom: 5px;">Tafseer Notes
+                                    Summary</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-light); margin: 0;"><i
+                                        class="far fa-clock"></i> Due: Tomorrow, 10:00 AM</p>
+                            </div>
+                            <button class="btn btn-outline"
+                                style="padding: 8px 15px; font-size: 0.8rem; text-transform: none; border-radius: 5px;">Upload
+                                PDF</button>
+                        </div>
+
+                        <div class="assignment-item">
+                            <div>
+                                <h4 style="font-size: 1rem; color: var(--text-main); margin-bottom: 5px;">Arabic Grammar
+                                    Exercise</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-light); margin: 0;"><i
+                                        class="far fa-clock"></i> Due: Friday, 02:00 PM</p>
+                            </div>
+                            <button class="btn btn-outline"
+                                style="padding: 8px 15px; font-size: 0.8rem; text-transform: none; border-radius: 5px;">Upload
+                                PDF</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column -->
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+
+                    <!-- Notice Board -->
+                    <div class="panel" style="background: var(--primary-light); color: white;">
+                        <div class="panel-header" style="border-bottom-color: rgba(255,255,255,0.1);">
+                            <h3 class="panel-title" style="color: var(--secondary-color);"><i
+                                    class="fas fa-bullhorn"></i> Important Notices</h3>
+                        </div>
+                        <ul style="padding-left: 20px; font-size: 0.95rem;">
+                            <li style="margin-bottom: 15px;">Upcoming monthly test starts on Monday.</li>
+                            <li style="margin-bottom: 15px;">Submit pending fee installments before the 10th of this
+                                month.</li>
+                            <li>Special Tarbiyyati Bayan by Principal Sahiba on Friday after Asr.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Quick Actions</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <a href="fee.html" class="btn btn-primary"
+                                style="text-align: center; border-radius: 10px; text-transform: none;"><i
+                                    class="fas fa-credit-card" style="margin-right: 10px;"></i> Pay Tuition Fee</a>
+                            <a href="#" class="btn btn-outline"
+                                style="text-align: center; border-radius: 10px; text-transform: none;"><i
+                                    class="fas fa-download" style="margin-right: 10px;"></i> Download Result Card</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/header.js"></script>
+</body>
+
+</html>

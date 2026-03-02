@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Management | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+        /* Dashboard Layout (matching student portal) */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            margin-bottom: 5px;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .sidebar-menu a i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Fee specific */
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .panel-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-family: var(--font-english-heading);
+        }
+
+        .fee-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(10, 54, 34, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fee-card::after {
+            content: '\f155';
+            /* Rupee icon fallback */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 8rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .method-btn {
+            border: 2px solid #eee;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .method-btn:hover,
+        .method-btn.active {
+            border-color: var(--secondary-color);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .method-btn img {
+            height: 30px;
+            object-fit: contain;
+        }
+
+        /* History Table */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .history-table th {
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            background: #f9f9f9;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-paid {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .tab-btn {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2 class="arabic-text" style="color: var(--secondary-color); font-size: 1.8rem; margin-bottom: 5px;">
+                    جامعۃ المصطفیٰ</h2>
+                <p style="font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Student Dashboard</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="student-portal.html"><i class="fas fa-home"></i> Overview</a>
+                <a href="#"><i class="fas fa-book-open"></i> My Courses</a>
+                <a href="#"><i class="fas fa-calendar-check"></i> Attendance</a>
+                <a href="fee.html" class="active"><i class="fas fa-receipt"></i> Fee Management</a>
+                <a href="#"><i class="fas fa-tasks"></i> Assignments</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Results & Progress</a>
+                <a href="index.html" style="margin-top: 50px; color: #ff6b6b;"><i class="fas fa-sign-out-alt"></i>
+                    Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="main-content">
+
+            <div class="top-nav reveal reveal-up delay-100">
+                <div>
+                    <h2
+                        style="color: var(--primary-color); margin: 0; font-family: var(--font-english-main); font-weight: 600; font-size: 1.5rem;">
+                        Fee Management</h2>
+                    <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">Select your institution to view
+                        outstanding balances securely.</p>
+                </div>
+            </div>
+
+            <div class="tabs-container reveal reveal-up delay-100">
+                <button class="tab-btn active" onclick="switchTab('offline', this)"><i class="fas fa-mosque"
+                        style="margin-right: 8px;"></i> Offline & Hostel Fee</button>
+                <button class="tab-btn" onclick="switchTab('online', this)"><i class="fas fa-laptop-house"
+                        style="margin-right: 8px;"></i> Online Academy Fee</button>
+            </div>
+
+            <!-- OFFLINE TAB -->
+            <div id="offline-tab" class="tab-content active reveal">
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+                    <!-- Left Column (Payment Action) -->
+                    <div class="reveal reveal-up delay-200">
+
+                        <div class="fee-card" style="margin-bottom: 20px;">
+                            <p
+                                style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">
+                                Total Outstanding Dues</p>
+                            <h2 style="font-size: 3rem; margin-bottom: 20px;">?4,500</h2>
+                            <p style="font-size: 0.9rem;">Includes Tuition Fee (Nov) + Hostel Maintenance.</p>
+                            <br>
+                            <p style="color: var(--secondary-color); font-weight: 600;"><i
+                                    class="fas fa-exclamation-circle"></i> Due Date: 10th Nov</p>
+                        </div>
+
+                        <div class="panel">
+                            <h3 class="panel-title" style="margin-bottom: 20px; border-bottom: none;">Make Payment</h3>
+
+                            <div class="form-group">
+                                <label class="form-label">Enter Amount to Pay (?)</label>
+                                <input type="number" class="form-control" value="4500" readonly>
+                            </div>
+
+                            <label class="form-label">Select Payment Method</label>
+                            <div class="payment-methods" style="margin-bottom: 30px;">
+                                <!-- Using standard FontAwesome icons for payment methods to simulate standard logos -->
+                                <div class="method-btn active">
+                                    <i class="fas fa-qrcode" style="font-size: 2rem; color: #00baf2;"></i>
+                                    <p style="font-weight: 600; margin-top: 5px; font-size: 0.9rem;">UPI / Paytm</p>
+                                </div>
+                                <div class="method-btn">
+                                    <i class="fas fa-credit-card" style="font-size: 2rem; color: #4353ff;"></i>
+                                    <p style="font-weight: 600; margin-top: 5px; font-size: 0.9rem;">Debit Card</p>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-glow" style="width: 100%;"
+                                onclick="alert('Redirecting to Secure Payment Gateway... (Simulation)')">Pay ?4500
+                                Now</button>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column (History) -->
+                    <div class="reveal reveal-up delay-300">
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Transaction History</h3>
+                                <button class="btn btn-outline"
+                                    style="padding: 5px 15px; font-size: 0.8rem; border-radius: 5px;"><i
+                                        class="fas fa-download"></i> Download All Receipts</button>
+                            </div>
+
+                            <div style="overflow-x: auto;">
+                                <table class="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Description</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>01 Oct, 2026</td>
+                                            <td>Tuition Fee (Oct)</td>
+                                            <td>?2,500</td>
+                                            <td><span class="status-badge status-paid">Paid</span></td>
+                                            <td><a href="#" style="color: var(--secondary-color);"><i
+                                                        class="fas fa-file-pdf"></i></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>01 Sep, 2026</td>
+                                            <td>Tuition Fee (Sep) + Books</td>
+                                            <td>?3,500</td>
+                                            <td><span class="status-badge status-paid">Paid</span></td>
+                                            <td><a href="#" style="color: var(--secondary-color);"><i
+                                                        class="fas fa-file-pdf"></i></a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>15 Aug, 2026</td>
+                                            <td>Admission Fee (Inst 1)</td>
+                                            <td>?5,000</td>
+                                            <td><span class="status-badge status-paid">Paid</span></td>
+                                            <td><a href="#" style="color: var(--secondary-color);"><i
+                                                        class="fas fa-file-pdf"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div> <!-- End Offline Tab -->
+
+                <!-- ONLINE TAB -->
+                <div id="online-tab" class="tab-content reveal">
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+                        <!-- Left Column -->
+                        <div>
+                            <div class="fee-card"
+                                style="margin-bottom: 20px; background: linear-gradient(135deg, var(--primary-dark), #1A4D33);">
+                                <p
+                                    style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">
+                                    Iqra Online Course Fee</p>
+                                <h2 style="font-size: 3rem; margin-bottom: 20px;">?1,500</h2>
+                                <p style="font-size: 0.9rem;">Dars-e-Nizami (Online) - Monthly Installment</p>
+                                <br>
+                                <p style="color: var(--secondary-color); font-weight: 600;"><i
+                                        class="fas fa-info-circle"></i> Option: Pay Full / Installment</p>
+                            </div>
+
+                            <div class="panel">
+                                <h3 class="panel-title" style="margin-bottom: 20px; border-bottom: none;">Course Payment
+                                </h3>
+                                <div class="form-group">
+                                    <label class="form-label">Payment Type</label>
+                                    <select class="form-control" style="margin-bottom: 15px;">
+                                        <option value="monthly">Monthly Installment (?1,500)</option>
+                                        <option value="full">Full Course Advance (?15,000) - 15% OFF</option>
+                                    </select>
+                                </div>
+                                <label class="form-label">Select Payment Method</label>
+                                <div class="payment-methods" style="margin-bottom: 30px;">
+                                    <div class="method-btn active">
+                                        <i class="fas fa-qrcode" style="font-size: 2rem; color: #00baf2;"></i>
+                                        <p style="font-weight: 600; margin-top: 5px; font-size: 0.9rem;">UPI</p>
+                                    </div>
+                                    <div class="method-btn">
+                                        <i class="fas fa-university" style="font-size: 2rem; color: #4353ff;"></i>
+                                        <p style="font-weight: 600; margin-top: 5px; font-size: 0.9rem;">Net Banking</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-glow" style="width: 100%; border-radius: 10px;"
+                                    onclick="document.getElementById('online-receipt-alert').style.display='block';">Process
+                                    Securely</button>
+
+                                <div id="online-receipt-alert"
+                                    style="display: none; background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; font-size: 0.9rem; font-weight: bold;">
+                                    <i class="fas fa-check-circle"></i> Auto-Receipt will be generated and emailed!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div>
+                            <div class="panel">
+                                <div class="panel-header">
+                                    <h3 class="panel-title">Online Payment Log</h3>
+                                    <button class="btn btn-outline"
+                                        style="padding: 5px 15px; font-size: 0.8rem; border-radius: 5px;"><i
+                                            class="fas fa-sync-alt"></i> Refresh</button>
+                                </div>
+                                <div style="text-align: center; padding: 40px; color: var(--text-light);">
+                                    <i class="fas fa-folder-open"
+                                        style="font-size: 3rem; color: #e0e0e0; margin-bottom: 15px;"></i>
+                                    <p>No previous online payments found.<br>Your generated receipts will appear here.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End Online Tab -->
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tabId + '-tab').classList.add('active');
+        }
+    </script>
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

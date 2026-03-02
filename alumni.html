@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.9), rgba(10, 54, 34, 0.7)), url('https://images.unsplash.com/photo-1579759328227-2c9dd7f1696b?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .alumni-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin-top: 50px;
+        }
+
+        .alumni-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .alumni-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            margin: -90px auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--secondary-color);
+            border: 5px solid white;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .alumni-card h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .alumni-card h4 {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            font-family: var(--font-english-main);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .quote-icon {
+            font-size: 1.5rem;
+            color: rgba(10, 54, 34, 0.1);
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">سابق طالبات</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Alumni Network</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">
+                Connecting past graduates. Celebrating their achievements in spreading Deen across the globe.</p>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section>
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2>Success Stories</h2>
+                <p>Hear from our distinguished graduates who are now serving the community.</p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 80px;">
+
+                <div class="alumni-card reveal reveal-up delay-100">
+                    <div class="alumni-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Aalima Ayesha Siddiqa</h3>
+                    <h4>Batch of 2018 | Head Teacher</h4>
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p style="color: var(--text-light); font-size: 0.95rem; font-style: italic;">"Jamia Tul Mustafa
+                        didn't just give me a degree; it gave me the character, confidence, and profound spiritual
+                        grounding to now lead my own Madrasa. The Tarbiyyah here is unmatched."</p>
+                </div>
+
+                <div class="alumni-card reveal reveal-up delay-200">
+                    <div class="alumni-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Muftiya Zainab Noor</h3>
+                    <h4>Batch of 2015 | Dar-ul-Ifta Panelist</h4>
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p style="color: var(--text-light); font-size: 0.95rem; font-style: italic;">"The rigorous Fiqh
+                        training provided under the supervision of esteemed scholars prepared me to answer complex
+                        contemporary questions. Proud to be an alumna of this great fort."</p>
+                </div>
+
+                <div class="alumni-card reveal reveal-up delay-300">
+                    <div class="alumni-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Haafiza Fatima Bint-e-Ali</h3>
+                    <h4>Batch of 2020 | Islamic Motivational Speaker</h4>
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p style="color: var(--text-light); font-size: 0.95rem; font-style: italic;">"The balance of modern
+                        education and strict Parda environment at Jamia allowed me to flourish. The holistic development
+                        I received here stays with me in all my Dawah work."</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Registration -->
+    <section style="background-color: var(--primary-dark); color: white;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+
+                <div class="reveal reveal-left delay-100">
+                    <h2 class="arabic-title" style="color: var(--secondary-color);">الحمد للہ</h2>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px; font-family: var(--font-english-heading);">Join
+                        the Alumni Association</h2>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 30px; font-size: 1.1rem; line-height: 1.8;">
+                        Are you a graduate of Jamia Tul Mustafa? Reconnect with your peers, stay updated on
+                        institutional news, and give back to your alma mater.</p>
+                    <ul style="list-style: none; color: rgba(255,255,255,0.8);">
+                        <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
+                                style="color: var(--secondary-color); margin-right: 15px;"></i> Exclusive invites to
+                            Annual Jalsa</li>
+                        <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
+                                style="color: var(--secondary-color); margin-right: 15px;"></i> Participate in
+                            mentorship programs</li>
+                        <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
+                                style="color: var(--secondary-color); margin-right: 15px;"></i> Networking with scholars
+                            worldwide</li>
+                    </ul>
+                </div>
+
+                <div class="card reveal reveal-right delay-200" style="padding: 40px;">
+                    <h3 style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 20px;">Registration Form
+                    </h3>
+                    <form
+                        onsubmit="event.preventDefault(); alert('Registration submitted successfully!'); this.reset();">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <input type="number" class="form-control" placeholder="Graduation Year" min="2000"
+                                    max="2026" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Course Completed" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Current Occupation / City">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow"
+                            style="width: 100%; border-radius: 10px;">Register Now</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/header.js"></script>
+</body>
+
+</html>

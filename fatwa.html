@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Fatwa | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.9), rgba(10, 54, 34, 0.7)), url('https://images.unsplash.com/photo-1579759328227-2c9dd7f1696b?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .fatwa-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fatwa-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .question-badge {
+            background: var(--primary-light);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .fatwa-q {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+            margin-bottom: 25px;
+            font-family: var(--font-english-heading);
+            padding-left: 20px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .fatwa-a {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 3px solid var(--secondary-color);
+        }
+
+        .ask-form {
+            background: var(--primary-dark);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ask-form .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .ask-form .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .ask-form .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--secondary-color);
+        }
+
+        .ask-form .form-label {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">دارالافتاء</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Digital Dar-ul-Ifta</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">Ask
+                Shar'i questions with complete privacy. Get authentic answers from our specialized female scholars
+                (Muftiyaat).</p>
+        </div>
+    </section>
+
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; align-items: start;">
+
+                <!-- Ask Question Form -->
+                <div class="ask-form reveal reveal-left delay-100" style="position: sticky; top: 120px;">
+                    <h3 style="color: var(--secondary-color); font-size: 1.8rem; margin-bottom: 10px;"><i
+                            class="fas fa-edit"></i> Ask a Question</h3>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 30px; font-size: 0.9rem;">Submit your query.
+                        Responses will be published anonymously on this board or emailed privately based on your
+                        preference.</p>
+
+                    <form
+                        onsubmit="event.preventDefault(); alert('Your question has been submitted to Dar-ul-Ifta. JazakAllah!'); this.reset();">
+                        <div class="form-group">
+                            <label class="form-label">Email Address (Optional for private reply)</label>
+                            <input type="email" class="form-control" placeholder="Enter email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Select relevant topic</option>
+                                <option value="namaz">Namaz (Taharah, Salah)</option>
+                                <option value="roza">Roza (Fasting)</option>
+                                <option value="zakat">Zakat & Sadaqah</option>
+                                <option value="family">Family & Marriage Matters</option>
+                                <option value="other">Other / General</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Your Question</label>
+                            <textarea class="form-control" rows="6"
+                                placeholder="Type your Shar'i question here in complete detail..." required></textarea>
+                        </div>
+                        <label
+                            style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.7);">
+                            <input type="checkbox" checked>
+                            I allow this question and answer to be published publicly (Name/Email will be hidden).
+                        </label>
+                        <button type="submit" class="btn btn-primary btn-glow" style="width: 100%;">Submit
+                            Question</button>
+                    </form>
+                </div>
+
+                <!-- Published Answers Feed -->
+                <div class="reveal reveal-right delay-200">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h3 style="color: var(--primary-color); font-size: 1.8rem;">Recently Answered</h3>
+
+                        <!-- Search/Filter (Mock) -->
+                        <div style="position: relative; width: 250px;">
+                            <input type="text" class="form-control" placeholder="Search fatwas..."
+                                style="padding-left: 40px; border-radius: 50px;">
+                            <i class="fas fa-search"
+                                style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-light);"></i>
+                        </div>
+                    </div>
+
+                    <!-- Q&A 1 -->
+                    <div class="fatwa-box">
+                        <div class="fatwa-header">
+                            <span class="question-badge">Namaz</span>
+                            <span style="color: var(--text-light); font-size: 0.85rem;"><i
+                                    class="far fa-calendar-alt"></i> 10 Nov, 2026</span>
+                            <span style="color: var(--text-light); font-size: 0.85rem; margin-left: auto;">Ref:
+                                #FAT-9021</span>
+                        </div>
+                        <h4 class="fatwa-q">What is the ruling regarding the recitation of Surah Fatiha behind the Imam?
+                        </h4>
+                        <div class="fatwa-a">
+                            <h5
+                                style="color: var(--primary-color); margin-bottom: 10px; font-family: var(--font-english-main);">
+                                <i class="fas fa-pen-nib" style="color: var(--secondary-color);"></i> Dar-ul-Ifta Reply:
+                            </h5>
+                            <p style="color: var(--text-main); line-height: 1.7;">According to the Hanafi school of
+                                thought (Mazaahib-e-Ahnaaf), reading Surah Fatiha or any other portion of the Quran
+                                behind the Imam in a congregational prayer (Jamaat) is strictly prohibited
+                                (Makrooh-e-Tahrimi). The recitation of the Imam is sufficient for the followers
+                                (Muqtadis). One should remain silent and listen attentively if it's a loud prayer, and
+                                remain quietly standing in silent prayers.</p>
+                            <p
+                                style="margin-top: 15px; font-size: 0.9rem; font-weight: 600; color: var(--primary-color);">
+                                واللہ تعالٰی اعلم (And Allah knows best)</p>
+                        </div>
+                    </div>
+
+                    <!-- Q&A 2 -->
+                    <div class="fatwa-box">
+                        <div class="fatwa-header">
+                            <span class="question-badge">Zakat</span>
+                            <span style="color: var(--text-light); font-size: 0.85rem;"><i
+                                    class="far fa-calendar-alt"></i> 05 Nov, 2026</span>
+                            <span style="color: var(--text-light); font-size: 0.85rem; margin-left: auto;">Ref:
+                                #FAT-8994</span>
+                        </div>
+                        <h4 class="fatwa-q">Is Zakat applicable on personal jewelry that is worn daily?</h4>
+                        <div class="fatwa-a">
+                            <h5
+                                style="color: var(--primary-color); margin-bottom: 10px; font-family: var(--font-english-main);">
+                                <i class="fas fa-pen-nib" style="color: var(--secondary-color);"></i> Dar-ul-Ifta Reply:
+                            </h5>
+                            <p style="color: var(--text-main); line-height: 1.7;">Yes, according to the Hanafi Fiqh,
+                                Zakat is obligatory (Fard) on gold and silver jewelry regardless of whether it is worn
+                                daily, occasionally, or kept in a safe, provided it reaches the Nisab (threshold) which
+                                is 87.48 grams for gold and 612.36 grams for silver, and one full lunar year has passed
+                                over its possession. The rate is 2.5% of its current market value.</p>
+                            <p
+                                style="margin-top: 15px; font-size: 0.9rem; font-weight: 600; color: var(--primary-color);">
+                                واللہ تعالٰی اعلم (And Allah knows best)</p>
+                        </div>
+                    </div>
+
+                    <!-- Load More -->
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button class="btn btn-outline">Load More Questions <i class="fas fa-sync-alt"
+                                style="margin-left: 5px;"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

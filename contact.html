@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.95), rgba(4, 31, 17, 0.95)), url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .contact-info-card {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            padding: 50px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-info-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .contact-form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            height: 400px;
+            margin-top: 50px;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">رابطہ کریں</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Contact Us</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">We are
+                here to answer your queries regarding admissions, courses, or donations.</p>
+        </div>
+    </section>
+
+    <section style="background-color: var(--bg-color);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px;">
+
+                <!-- Contact Info -->
+                <div class="contact-info-card reveal reveal-left delay-100">
+                    <h3 style="font-size: 2rem; margin-bottom: 10px; color: var(--secondary-color);">Get In Touch</h3>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 40px;">Feel free to reach out to our
+                        administration office during working hours.</p>
+
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4 style="color: var(--secondary-color);">Address</h4>
+                            <p style="color: rgba(255,255,255,0.8);">Shahamat Ganj, Bareilly Sharif, Uttar Pradesh,
+                                India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4 style="color: var(--primary-color); margin-bottom: 5px;">Call Us</h4>
+                            <p style="color: rgba(255,255,255,0.8);">+91 9639410786</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4 style="color: var(--secondary-color);">Email</h4>
+                            <p style="color: rgba(255,255,255,0.8);">info@jamiatulmustafa.edu.in</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <a href="tel:+919639410786" class="btn btn-outline"
+                            style="border-color: rgba(255,255,255,0.3); color: white;"><i class="fas fa-phone-alt"></i>
+                            Call Now</a>
+                        <a href="https://wa.me/919639410786" class="btn btn-outline"
+                            style="border-color: rgba(255,255,255,0.3); color: white;"><i class="fab fa-whatsapp"></i>
+                            WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-card reveal reveal-right delay-200">
+                    <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 30px;">Send a Message</h3>
+                    <form action="#" method="POST">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address (Optional)</label>
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="5" placeholder="How can we help you?"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 10px;">Send
+                            Message</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Google Map -->
+            <div class="map-container reveal reveal-up delay-300">
+                <!-- Using a visually placeholder map iframe (centered roughly on Bareilly, styling it clean) -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112316.59124446535!2d79.35122240902888!3d28.384813580456158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a007334d02998d%3A0x5b9d44bfc3171153!2sBareilly%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/header.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamia (Offline Campus) | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.8), rgba(10, 54, 34, 0.9)), url('https://images.unsplash.com/photo-1590076215667-87ebdd6db09b?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 150px 0 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app-header"></div>
+
+    <!-- Page Header -->
+    <section class="about-header">
+        <div class="container relative z-2">
+            <h1 class="arabic-text reveal reveal-up delay-100" style="font-size: 4rem; color: var(--secondary-color);">
+                جامعۃ المصطفیٰ</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 2.5rem; color: white;">Offline Campus</h2>
+            <p class="reveal reveal-up delay-300" style="max-width: 600px; margin: 20px auto 0;">Experience our
+                traditional, profound, and highly secure physical campus structured for dedicated Islamic learning.</p>
+        </div>
+    </section>
+
+    <!-- Campus Structure -->
+    <section style="background-color: var(--bg-color); padding: 80px 0;">
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2>Our Offline Learning Structure</h2>
+                <p>Designed to cater to both local and out-of-town students with a focus on deep academic study and
+                    spiritual Tarbiyyah.</p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-top: 50px;">
+                <!-- Day Scholar -->
+                <div class="reveal reveal-left delay-200"
+                    style="background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-soft);">
+                    <div
+                        style="height: 200px; background: url('https://images.unsplash.com/photo-1577563908411-5077b6dc7624?auto=format&fit=crop&q=80&w=800') center/cover;">
+                    </div>
+                    <div style="padding: 30px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 5px; font-size: 1.8rem;">Day Scholars
+                        </h3>
+                        <p
+                            style="color: var(--secondary-color); font-weight: bold; margin-bottom: 15px; text-transform: uppercase; font-size: 0.9rem;">
+                            (Up-Down Students)</p>
+                        <p style="color: var(--text-light); margin-bottom: 20px; line-height: 1.6;">Ideal for students
+                            residing within the local area of Bareilly Sharif. Day scholars attend the rigorous daily
+                            classes, partake in the spiritual Tarbiyyah sessions, and return home after educational
+                            hours.</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Full Access to
+                                Offline Courses</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Daily Tarbiyyah &
+                                Moral Sessions</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Secure & Segregated
+                                Campus Environment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Hostel -->
+                <div class="reveal reveal-right delay-300"
+                    style="background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-soft); border-bottom: 5px solid var(--primary-color);">
+                    <div
+                        style="height: 200px; background: url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80&w=800') center/cover;">
+                    </div>
+                    <div style="padding: 30px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 5px; font-size: 1.8rem;">Residential
+                            Students</h3>
+                        <p
+                            style="color: var(--secondary-color); font-weight: bold; margin-bottom: 15px; text-transform: uppercase; font-size: 0.9rem;">
+                            (Hostel Facility)</p>
+                        <p style="color: var(--text-light); margin-bottom: 20px; line-height: 1.6;">For students coming
+                            from afar, our hostel offers a deeply spiritual, strict Parda-based environment under
+                            constant female supervision, ensuring safety and an unparalleled focus on studies.</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Fully Islamic
+                                Immersion 24/7</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Nutritious Food &
+                                Clean Living</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Daily Tahajjud &
+                                Extra Study Hours</li>
+                        </ul>
+                        <a href="hostel.html" class="btn btn-outline"
+                            style="margin-top: 15px; display: inline-block;">View Hostel Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;" class="reveal reveal-up">
+                <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-color);">Ready to join our
+                    prestigious Offline Campus?</p>
+                <a href="admission.html" class="btn btn-primary btn-glow"
+                    style="padding: 15px 40px; font-size: 1.1rem;">Apply for Offline Admission</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="footer-links reveal reveal-up delay-200">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="jamia.html">Jamia (Offline)</a></li>
+                    <li><a href="hostel.html">Hostel</a></li>
+                    <li><a href="iqra-online.html">Iqra Online</a></li>
+                    <li><a href="admission.html">Admissions</a></li>
+                </ul>
+            </div>
+            <p style="margin-top: 30px;">&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

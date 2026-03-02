@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.95), rgba(4, 31, 17, 0.95)), url('https://images.unsplash.com/photo-1579759328227-2c9dd7f1696b?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .vacancy-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .vacancy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .vacancy-info h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .vacancy-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .vacancy-meta span i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+
+        .application-form {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .upload-resume-box {
+            border: 2px dashed #ddd;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            background: #f9f9f9;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-resume-box:hover {
+            border-color: var(--secondary-color);
+            background: rgba(212, 175, 55, 0.05);
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">ہمارے ساتھ شامل ہوں</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Join Our Faculty</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">Be a
+                part of a prestigious team dedicated to the education and spiritual nurturing of the Ummah's daughters.
+            </p>
+        </div>
+    </section>
+
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start;">
+
+                <!-- Vacancies -->
+                <div class="reveal reveal-left delay-100">
+                    <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 30px;">Current Openings
+                    </h3>
+
+                    <div class="vacancy-card">
+                        <div class="vacancy-info">
+                            <h3>Senior Arabic Teacher (Female)</h3>
+                            <div class="vacancy-meta">
+                                <span><i class="fas fa-graduation-cap"></i> Fazilat / MA Arabic</span>
+                                <span><i class="fas fa-briefcase"></i> 5+ Years Exp.</span>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-main);">Seeking an expert
+                                in Arabic Grammar (Nahw/Sarf) and Tafseer.</p>
+                        </div>
+                        <button class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Apply Now</button>
+                    </div>
+
+                    <div class="vacancy-card">
+                        <div class="vacancy-info">
+                            <h3>Hostel Warden (Female)</h3>
+                            <div class="vacancy-meta">
+                                <span><i class="fas fa-graduation-cap"></i> Graduation (Any)</span>
+                                <span><i class="fas fa-bed"></i> Residential Duty</span>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-main);">Responsible for
+                                student discipline, Tarbiyyah, and hostel operations.</p>
+                        </div>
+                        <button class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Apply Now</button>
+                    </div>
+
+                    <div class="vacancy-card">
+                        <div class="vacancy-info">
+                            <h3>Computer Instructor (Female)</h3>
+                            <div class="vacancy-meta">
+                                <span><i class="fas fa-laptop"></i> BCA / Diploma</span>
+                                <span><i class="fas fa-briefcase"></i> 2+ Years Exp.</span>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-main);">To teach basic
+                                computer skills and assist in managing the digital portal.</p>
+                        </div>
+                        <button class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Application Form -->
+                <div class="application-form reveal reveal-right delay-200">
+                    <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 20px;">Submit Application
+                    </h3>
+                    <form
+                        onsubmit="event.preventDefault(); alert('Application Submitted Successfully!'); this.reset();">
+
+                        <div class="form-group">
+                            <label class="form-label">Position Applying For</label>
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Select Position</option>
+                                <option value="arabic_teacher">Senior Arabic Teacher</option>
+                                <option value="warden">Hostel Warden</option>
+                                <option value="computer">Computer Instructor</option>
+                                <option value="other">Other / General Submission</option>
+                            </select>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Highest Qualification</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Upload CV / Resume (PDF only)</label>
+                            <div class="upload-resume-box">
+                                <i class="fas fa-cloud-upload-alt"
+                                    style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                                <p style="color: var(--text-main); font-weight: 500;">Click here to upload document</p>
+                                <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 5px;">Max file size:
+                                    2MB</p>
+                                <input type="file" style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label class="form-label">Cover Letter / Short Message</label>
+                            <textarea class="form-control" rows="4"
+                                placeholder="Briefly explain why you are a good fit..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow"
+                            style="width: 100%; border-radius: 10px;">Submit Application</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/header.js"></script>
+</body>
+
+</html>

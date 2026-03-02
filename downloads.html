@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloads | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.9), rgba(10, 54, 34, 0.7)), url('https://images.unsplash.com/photo-1590077428593-a55bb07ec4ce?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .download-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .download-card:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-hover);
+            border-left-color: var(--secondary-color);
+        }
+
+        .dl-icon {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            /* PDF red */
+            margin-right: 20px;
+        }
+
+        .dl-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+            font-family: var(--font-english-main);
+            font-weight: 600;
+        }
+
+        .dl-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">ڈاؤن لوڈز</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Download Center</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">Access
+                essential documents, syllabi, and official publications.</p>
+        </div>
+    </section>
+
+    <!-- Downloads Listing -->
+    <section>
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <h3 class="reveal reveal-up"
+                    style="color: var(--secondary-color); font-size: 1.5rem; margin-bottom: 20px;">Admissions &
+                    Prospectus</h3>
+
+                <div class="download-card reveal reveal-up delay-100">
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-file-pdf dl-icon"></i>
+                        <div class="dl-info">
+                            <h3>Jamia Prospectus 2026-27</h3>
+                            <p>Complete details on courses, fees, rules, and vision. (2.5 MB)</p>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="padding: 10px 20px;"><i class="fas fa-download"></i>
+                        Download</a>
+                </div>
+
+                <div class="download-card reveal reveal-up delay-200">
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-file-pdf dl-icon"></i>
+                        <div class="dl-info">
+                            <h3>Offline Admission Form</h3>
+                            <p>Printable form for manual submission at the admin office. (800 KB)</p>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="padding: 10px 20px;"><i class="fas fa-download"></i>
+                        Download</a>
+                </div>
+
+                <h3 class="reveal reveal-up delay-300"
+                    style="color: var(--secondary-color); font-size: 1.5rem; margin: 40px 0 20px;">Syllabus</h3>
+
+                <div class="download-card reveal reveal-up delay-300">
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-file-pdf dl-icon"></i>
+                        <div class="dl-info">
+                            <h3>Dars-e-Nizami Complete Syllabus</h3>
+                            <p>Year-by-year comprehensive breakdown of subjects. (4.0 MB)</p>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="padding: 10px 20px;"><i class="fas fa-download"></i>
+                        Download</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/header.js"></script>
+</body>
+
+</html>

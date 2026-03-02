@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & News | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.9), rgba(10, 54, 34, 0.7)), url('https://images.unsplash.com/photo-1590076215667-87ebdd6db09b?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .event-card {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .event-date {
+            background: var(--primary-color);
+            color: white;
+            width: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .event-date .day {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            color: var(--secondary-color);
+        }
+
+        .event-content {
+            padding: 30px;
+            flex: 1;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .event-meta i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-img {
+            height: 200px;
+        }
+
+        .news-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">پروگرام و خبریں</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Events & Updates</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">Stay
+                informed about our upcoming Islamic programs, Jalsa, workshops, and institutional news.</p>
+        </div>
+    </section>
+
+    <!-- upcoming events -->
+    <section>
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2>Upcoming Events</h2>
+                <p>Register and participate in our carefully curated spiritual and academic gatherings.</p>
+            </div>
+
+            <div style="max-width: 900px; margin: 0 auto;">
+
+                <!-- Event 1 -->
+                <div class="event-card reveal reveal-up delay-100">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">Nov 2026</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 10px;">Annual
+                            Dastarbandi & Jalsa</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 02:00 PM - 06:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Jamia Main Ground (Ladies Only)</span>
+                        </div>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">The prestigious graduation ceremony
+                            for our completing Aalima students. Bayan by prominent Muftiyaat.</p>
+                        <a href="#" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Register
+                            Attendance</a>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-card reveal reveal-up delay-200">
+                    <div class="event-date">
+                        <span class="day">02</span>
+                        <span class="month">Dec 2026</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 10px;">Fiqh Seminar:
+                            Women's Masail</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 10:00 AM - 01:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Conference Hall</span>
+                        </div>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">A detailed, interactive workshop
+                            covering contemporary Fiqhi issues pertaining strictly to women.</p>
+                        <a href="#" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Register
+                            Attendance</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News -->
+    <section style="background-color: var(--primary-light);">
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2 style="color: white;">Jamia News & Annoucements</h2>
+            </div>
+
+            <div class="news-grid">
+
+                <div class="news-card reveal reveal-up delay-100">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80"
+                            alt="News Image">
+                    </div>
+                    <div class="news-content">
+                        <span
+                            style="font-size: 0.8rem; color: var(--secondary-color); font-weight: bold; margin-bottom: 10px;">UPDATE</span>
+                        <h4 style="font-size: 1.2rem; color: var(--primary-color); margin-bottom: 15px;">New Hostel
+                            Block Inauguration</h4>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">
+                            Alhamdulillah, the new hostel extension has been officially opened to accommodate 100 more
+                            students.</p>
+                        <a href="#" style="color: var(--secondary-color); font-weight: 600; font-size: 0.9rem;">Read
+                            More <i class="fas fa-long-arrow-alt-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="news-card reveal reveal-up delay-200">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=600&q=80"
+                            alt="News Image">
+                    </div>
+                    <div class="news-content">
+                        <span
+                            style="font-size: 0.8rem; color: var(--secondary-color); font-weight: bold; margin-bottom: 10px;">ACADEMIC</span>
+                        <h4 style="font-size: 1.2rem; color: var(--primary-color); margin-bottom: 15px;">Mid-Term
+                            Results Announced</h4>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">The
+                            examination department has published the results for the Dars-e-Nizami mid-terms. Students
+                            can view on portal.</p>
+                        <a href="#" style="color: var(--secondary-color); font-weight: 600; font-size: 0.9rem;">Read
+                            More <i class="fas fa-long-arrow-alt-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="news-card reveal reveal-up delay-300">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1579759328227-2c9dd7f1696b?auto=format&fit=crop&w=600&q=80"
+                            alt="News Image">
+                    </div>
+                    <div class="news-content">
+                        <span
+                            style="font-size: 0.8rem; color: var(--secondary-color); font-weight: bold; margin-bottom: 10px;">ADMISSIONS</span>
+                        <h4 style="font-size: 1.2rem; color: var(--primary-color); margin-bottom: 15px;">Admission
+                            Deadline Extended</h4>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; flex: 1;">Due to
+                            high demand, the deadline for new Dars-e-Nizami enrollments has been extended by one week.
+                        </p>
+                        <a href="#" style="color: var(--secondary-color); font-weight: 600; font-size: 0.9rem;">Read
+                            More <i class="fas fa-long-arrow-alt-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

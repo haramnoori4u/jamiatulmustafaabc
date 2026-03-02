@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.85), rgba(4, 31, 17, 0.95)), url('https://images.unsplash.com/photo-1590077428593-a55bb07ec4ce?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .donate-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .preset-amount {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .preset-amount:hover,
+        .preset-amount.active {
+            border-color: var(--secondary-color);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-color);
+        }
+
+        .custom-amount-wrapper {
+            position: relative;
+            margin-top: 15px;
+        }
+
+        .custom-amount-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .custom-amount {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            font-size: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .custom-amount:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .qr-section {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px dashed #ddd;
+        }
+
+        .qr-placeholder {
+            width: 250px;
+            height: 250px;
+            background: white;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--text-light);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid #eee;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 20px;
+        }
+
+        .project-img {
+            height: 150px;
+            background: var(--primary-light);
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--secondary-color);
+            border-radius: 10px;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .trust-badges img {
+            height: 35px;
+            opacity: 0.7;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+
+        .trust-badges img:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+    </style>
+    <!-- html2pdf.js for exporting PDF (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">عطیہ و تعاون</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Support Our Mission</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">Earn
+                Sadaqah-e-Jariyah by contributing to the education of the daughters of the Ummah and the expansion of
+                the Jamia infrastructure.</p>
+        </div>
+    </section>
+
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px;">
+
+                <!-- Donation Form Workflow -->
+                <div class="donate-card reveal reveal-left delay-100">
+                    <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 30px;"><i
+                            class="fas fa-hand-holding-usd"
+                            style="color: var(--secondary-color); margin-right: 10px;"></i> Make a Contribution</h3>
+
+                    <form id="donationForm"
+                        onsubmit="event.preventDefault(); document.getElementById('success-don').style.display='block'; this.style.display='none';">
+
+                        <div class="form-group">
+                            <label class="form-label" style="font-size: 1.1rem;">Select Donation Purpose</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer;">
+                                    <input type="radio" name="purpose" value="zakat" style="transform: scale(1.2);">
+                                    <span style="font-weight: 500;">Zakat</span>
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer;">
+                                    <input type="radio" name="purpose" value="sadaqah" style="transform: scale(1.2);"
+                                        checked>
+                                    <span style="font-weight: 500;">Sadaqah / Lillah</span>
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer;">
+                                    <input type="radio" name="purpose" value="construction"
+                                        style="transform: scale(1.2);">
+                                    <span style="font-weight: 500;">Construction Fund</span>
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer;">
+                                    <input type="radio" name="purpose" value="sponsor" style="transform: scale(1.2);">
+                                    <span style="font-weight: 500;">Sponsor a Student (Orphan)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 30px;">
+                            <label class="form-label" style="font-size: 1.1rem; margin-bottom: 15px;">Amount</label>
+                            <div>
+                                <span class="preset-amount" onclick="setAmount(1000)">?1,000</span>
+                                <span class="preset-amount active" onclick="setAmount(5000)">?5,000</span>
+                                <span class="preset-amount" onclick="setAmount(10000)">?10,000</span>
+                                <span class="preset-amount" onclick="setAmount(50000)">?50,000</span>
+                            </div>
+                            <div class="custom-amount-wrapper">
+                                <i class="fas fa-rupee-sign"></i>
+                                <input type="number" id="customAmountVal" class="custom-amount" value="5000"
+                                    placeholder="Enter custom amount">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 30px;">
+                            <label class="form-label" style="font-size: 1.1rem;">Your Details</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px;">
+                                <input type="text" class="form-control" placeholder="Full Name (Optional)">
+                                <input type="tel" class="form-control" placeholder="Phone Number (Required for Receipt)"
+                                    required>
+                                <input type="email" class="form-control" placeholder="Email Address"
+                                    style="grid-column: span 2;">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow"
+                            style="width: 100%; font-size: 1.1rem; padding: 15px; margin-top: 20px;">
+                            <i class="fas fa-lock" style="margin-right: 8px;"></i> Proceed to Pay Securely
+                        </button>
+                    </form>
+
+                    <!-- Trust Badges -->
+                    <div class="trust-badges" id="trust-badges">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Razorpay_logo.svg/2560px-Razorpay_logo.svg.png"
+                            alt="Razorpay Secure">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/UPI-Logo-vector.svg/1024px-UPI-Logo-vector.svg.png"
+                            alt="UPI Supported">
+                        <i class="fas fa-shield-alt"
+                            style="font-size: 2rem; color: #157347; opacity: 0.8; line-height: 35px;"
+                            title="100% Secure"></i>
+                    </div>
+
+                    <!-- Success State & Receipt -->
+                    <div id="success-don"
+                        style="display: none; text-align: center; padding: 40px 0; animation: fadeInUp 0.5s ease;">
+                        <div
+                            style="width: 80px; height: 80px; background: rgba(212, 175, 55, 0.2); color: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 20px;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 10px;">May Allah
+                            Accept Your Contribution</h3>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">Your transaction was successful. Thank
+                            you for supporting Jamia Tul Mustafa Banat Razviya.</p>
+
+                        <!-- Printable Receipt Area -->
+                        <div id="receipt-area"
+                            style="background: #fdfdfd; border: 2px dashed #ddd; padding: 25px; border-radius: 10px; margin: 20px auto; max-width: 400px; text-align: left;">
+                            <h4
+                                style="text-align: center; color: var(--primary-color); border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 15px;">
+                                Official Donation Receipt</h4>
+                            <p><strong>Receipt No:</strong> <span
+                                    style="font-family: monospace; float: right;">JMBR-DON-9021</span></p>
+                            <p><strong>Date:</strong> <span id="receipt-date" style="float: right;"></span></p>
+                            <p><strong>Name:</strong> <span id="receipt-name" style="float: right;"></span></p>
+                            <p><strong>Purpose:</strong> <span id="receipt-purpose"
+                                    style="float: right; text-transform: capitalize;"></span></p>
+                            <div
+                                style="border-top: 2px solid var(--secondary-color); margin-top: 15px; padding-top: 10px; font-weight: bold; font-size: 1.2rem;">
+                                <span>Amount Paid:</span>
+                                <span id="receipt-amount" style="float: right; color: var(--primary-color);"></span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                            <button class="btn btn-primary" onclick="downloadReceipt()"><i class="fas fa-file-pdf"
+                                    style="margin-right: 8px;"></i> Download Receipt</button>
+                            <button class="btn btn-outline" onclick="location.reload()">New Donation</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Setup & On-going projects -->
+                <div class="reveal reveal-right delay-200">
+
+                    <div class="qr-section">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px; font-size: 1.5rem;">Quick UPI Scan
+                        </h3>
+                        <div class="qr-placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <!-- In real scenario, put the img here -->
+                        </div>
+                        <p style="font-weight: bold; font-size: 1.1rem;">UPI ID: jamiabanat@sbi</p>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 10px;">Scan to pay using
+                            GPay, PhonePe, Paytm, etc.</p>
+
+                        <div
+                            style="margin-top: 20px; font-size: 1.2rem; font-weight: bold; color: var(--primary-dark);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Paytm_logo.svg/2560px-Paytm_logo.svg.png"
+                                style="height:20px; vertical-align: middle; margin-right: 10px; opacity: 0.8;"
+                                alt="Paytm">
+                            No: 9876543210
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px; font-size: 1.5rem;">Active Ongoing
+                            Projects</h3>
+
+                        <div class="project-card">
+                            <div class="project-content">
+                                <h4 style="color: var(--primary-color);">Hostel Building Extension Block</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-light); margin: 10px 0;">We are building
+                                    a new block to accommodate 100 more needy girls for the upcoming academic year.</p>
+                                <div class="progress-container">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: bold;">
+                                    <span>?6,50,000 Raised</span>
+                                    <span style="color: var(--text-light);">Goal: ?10,00,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        function setAmount(val) {
+            document.querySelectorAll('.preset-amount').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('customAmountVal').value = val;
+        }
+
+        // Mock Razorpay Integration
+        document.getElementById('donationForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Gather values for receipt
+            const amount = document.getElementById('customAmountVal').value;
+            const purpose = document.querySelector('input[name="purpose"]:checked').value;
+            const name = document.querySelector('input[placeholder="Full Name (Optional)"]').value || "Generous Donor";
+
+            // Simulate Razorpay Gateway Opening
+            const options = {
+                "key": "rzp_test_dummy_key", // Enter the Key ID generated from the Dashboard
+                "amount": amount * 100, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+                "currency": "INR",
+                "name": "Jamia Tul Mustafa",
+                "description": purpose.toUpperCase() + " Donation",
+                "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Placeholder_book.svg/200px-Placeholder_book.svg.png",
+                "handler": function (response) {
+                    // On Payment Success
+                    showSuccessReceipt(name, purpose, amount);
+                },
+                "prefill": {
+                    "name": name,
+                },
+                "theme": {
+                    "color": "#157347"
+                }
+            };
+
+            // For Demo Purposes, bypassing actual razorpay strict init if script fails, calling success directly
+            setTimeout(() => {
+                showSuccessReceipt(name, purpose, amount);
+            }, 1500);
+        });
+
+        function showSuccessReceipt(name, purpose, amount) {
+            document.getElementById('donationForm').style.display = 'none';
+            document.getElementById('trust-badges').style.display = 'none';
+            document.getElementById('success-don').style.display = 'block';
+
+            // Populate Receipt
+            document.getElementById('receipt-date').innerText = new Date().toLocaleDateString();
+            document.getElementById('receipt-name').innerText = name;
+            document.getElementById('receipt-purpose').innerText = purpose;
+            document.getElementById('receipt-amount').innerText = "?" + amount;
+        }
+
+        function downloadReceipt() {
+            var element = document.getElementById('receipt-area');
+            html2pdf(element, {
+                margin: 1,
+                filename: 'Jamia_Donation_Receipt.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            });
+        }
+    </script>
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

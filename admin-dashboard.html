@@ -1,0 +1,489 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Jamia</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+        }
+
+        /* Admin Layout Structure */
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .admin-sidebar {
+            width: 260px;
+            background: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .admin-brand {
+            padding: 25px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: center;
+        }
+
+        .admin-brand h2 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.5rem;
+            font-family: var(--font-english-heading);
+        }
+
+        .admin-menu {
+            padding: 20px 0;
+        }
+
+        .menu-title {
+            padding: 0 25px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            font-weight: 700;
+            margin-bottom: 15px;
+            margin-top: 15px;
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .admin-menu a i {
+            margin-right: 15px;
+            font-size: 1.1rem;
+            width: 25px;
+            text-align: center;
+            color: #888;
+            transition: var(--transition);
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: #f8f9fa;
+            color: var(--primary-color);
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        .admin-menu a:hover i,
+        .admin-menu a.active i {
+            color: var(--secondary-color);
+        }
+
+        /* Main Content Styling */
+        .admin-main {
+            flex: 1;
+            margin-left: 260px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-header {
+            background: white;
+            height: 70px;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+
+        .admin-content-area {
+            padding: 30px;
+            flex: 1;
+        }
+
+        /* Widgets & Cards */
+        .overview-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-widget {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+        }
+
+        .stat-widget:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 20px;
+        }
+
+        .si-blue {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .si-green {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .si-orange {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .si-purple {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .stat-details h3 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: #333;
+        }
+
+        .stat-details p {
+            margin: 5px 0 0;
+            color: #888;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Data Tables */
+        .data-panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .dp-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dp-title {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px 25px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table th {
+            background: #f9fafb;
+            color: #666;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .data-table tr:hover {
+            background: #fdfdfd;
+        }
+
+        .status-pill {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .sp-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .sp-warning {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .sp-danger {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .action-btns button {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-right: 10px;
+            color: #999;
+            transition: 0.2s;
+        }
+
+        .action-btns button:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar shadow">
+            <div class="admin-brand">
+                <h2>Admin Control</h2>
+                <span class="arabic" style="color: var(--secondary-color); font-size: 1.2rem;">جامعۃ المصطفیٰ</span>
+            </div>
+
+            <nav class="admin-menu">
+                <div class="menu-title">Main</div>
+                <a href="#" class="active"><i class="fas fa-th-large"></i> Dashboard View</a>
+
+                <div class="menu-title">Academic & Students</div>
+                <a href="#"><i class="fas fa-user-graduate"></i> Manage Students</a>
+                <a href="#"><i class="fas fa-chalkboard-teacher"></i> Courses & Classes</a>
+                <a href="#"><i class="fas fa-file-signature"></i> Admission Requests</a>
+
+                <div class="menu-title">Financials</div>
+                <a href="#"><i class="fas fa-receipt"></i> Fee Payments</a>
+                <a href="#"><i class="fas fa-hand-holding-usd"></i> Donations Tracker</a>
+
+                <div class="menu-title">Content & Media</div>
+                <a href="#"><i class="fas fa-bullhorn"></i> News & Announcements</a>
+                <a href="#"><i class="fas fa-calendar-alt"></i> Events Management</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Dar-ul-Ifta (Q&A)</a>
+
+                <div class="menu-title">System</div>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                <a href="admin-login.html" style="color: #e53935;"><i class="fas fa-sign-out-alt"></i> Secure Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Top Header -->
+            <header class="admin-header">
+                <div>
+                    <h3 style="margin: 0; color: #333; font-weight: 600;">System Overview</h3>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button
+                        style="border: none; background: none; font-size: 1.2rem; color: #555; cursor: pointer; position: relative;">
+                        <i class="far fa-bell"></i>
+                        <span
+                            style="position: absolute; top: -5px; right: -5px; width: 8px; height: 8px; background: red; border-radius: 50%;"></span>
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div
+                            style="width: 35px; height: 35px; border-radius: 50%; background: var(--secondary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                            AD</div>
+                        <span style="font-weight: 500; color: #444;">Super Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="admin-content-area reveal reveal-up delay-100">
+
+                <!-- Overview Cards -->
+                <div class="overview-cards">
+                    <div class="stat-widget">
+                        <div class="stat-icon si-blue"><i class="fas fa-users"></i></div>
+                        <div class="stat-details">
+                            <h3>542</h3>
+                            <p>Active Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-widget">
+                        <div class="stat-icon si-orange"><i class="fas fa-file-invoice"></i></div>
+                        <div class="stat-details">
+                            <h3>28</h3>
+                            <p>Pending Admissions</p>
+                        </div>
+                    </div>
+                    <div class="stat-widget">
+                        <div class="stat-icon si-green"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-details">
+                            <h3>₹12.5k</h3>
+                            <p>Fees Collected Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-widget">
+                        <div class="stat-icon si-purple"><i class="fas fa-heart"></i></div>
+                        <div class="stat-details">
+                            <h3>₹8.0k</h3>
+                            <p>Donations (Weekly)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Layout Grid -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+
+                    <!-- Recent Admissions -->
+                    <div class="data-panel">
+                        <div class="dp-header">
+                            <h3 class="dp-title">Recent Admission Applications</h3>
+                            <button class="btn btn-primary"
+                                style="padding: 5px 15px; font-size: 0.8rem; text-transform: none; border-radius: 5px;">View
+                                All</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Track ID</th>
+                                        <th>Applicant Name</th>
+                                        <th>Course</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-family: monospace;">JMBR-8942</td>
+                                        <td><strong>Ayesha Khan</strong></td>
+                                        <td>Dars-e-Nizami</td>
+                                        <td><span class="status-pill sp-warning">Pending Review</span></td>
+                                        <td class="action-btns">
+                                            <button><i class="far fa-eye"></i></button>
+                                            <button style="color: #388e3c;"><i class="fas fa-check"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-family: monospace;">JMBR-8941</td>
+                                        <td><strong>Zainab Bibi</strong></td>
+                                        <td>Qaria / Tajweed</td>
+                                        <td><span class="status-pill sp-success">Approved</span></td>
+                                        <td class="action-btns">
+                                            <button><i class="far fa-eye"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-family: monospace;">JMBR-8940</td>
+                                        <td><strong>Fatima Ali</strong></td>
+                                        <td>Online Kids</td>
+                                        <td><span class="status-pill sp-danger">Docs Rejected</span></td>
+                                        <td class="action-btns">
+                                            <button><i class="far fa-eye"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Side Widgets -->
+                    <div style="display: flex; flex-direction: column; gap: 30px;">
+
+                        <!-- Recent Donations -->
+                        <div class="data-panel" style="margin-bottom: 0;">
+                            <div class="dp-header">
+                                <h3 class="dp-title">Recent Donations</h3>
+                            </div>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li
+                                    style="padding: 15px 25px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4 style="margin: 0; font-size: 0.95rem; color: #333;">Anonymous</h4>
+                                        <span style="font-size: 0.8rem; color: #888;">Zakat Fund</span>
+                                    </div>
+                                    <div style="font-weight: bold; color: var(--primary-color);">₹5,000</div>
+                                </li>
+                                <li
+                                    style="padding: 15px 25px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4 style="margin: 0; font-size: 0.95rem; color: #333;">Abdullah H.</h4>
+                                        <span style="font-size: 0.8rem; color: #888;">Construction</span>
+                                    </div>
+                                    <div style="font-weight: bold; color: var(--primary-color);">₹10,000</div>
+                                </li>
+                                <li
+                                    style="padding: 15px 25px; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4 style="margin: 0; font-size: 0.95rem; color: #333;">Syed R.</h4>
+                                        <span style="font-size: 0.8rem; color: #888;">Sadaqah</span>
+                                    </div>
+                                    <div style="font-weight: bold; color: var(--primary-color);">₹2,000</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Fatwa Queries -->
+                        <div class="data-panel" style="margin-bottom: 0;">
+                            <div class="dp-header">
+                                <h3 class="dp-title">Pending Fatwa Queries</h3>
+                                <span
+                                    style="background: #e65100; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">4
+                                    New</span>
+                            </div>
+                            <div style="padding: 20px;">
+                                <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px;">Requires Muftiyaat
+                                    attention. Route to panel.</p>
+                                <button class="btn btn-outline"
+                                    style="width: 100%; border-radius: 5px; text-transform: none; font-size: 0.9rem;">Go
+                                    to Dar-ul-Ifta Panel</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

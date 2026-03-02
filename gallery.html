@@ -1,0 +1,209 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.9), rgba(10, 54, 34, 0.7)), url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        /* Beautiful Masonry Gallery */
+        .masonry {
+            column-count: 3;
+            column-gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .masonry-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .masonry-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 54, 34, 0.9), transparent);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .masonry-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay h4 {
+            color: var(--secondary-color);
+            margin: 0;
+            font-size: 1.1rem;
+            font-family: var(--font-english-main);
+        }
+
+        @media (max-width: 900px) {
+            .masonry {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .masonry {
+                column-count: 1;
+            }
+        }
+
+        /* Video Section */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 */
+            height: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <div id="app-header"></div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="arabic-text reveal reveal-up delay-100"
+                style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 10px;">تصویری گیلری</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 3rem;">Image Gallery</h2>
+            <p class="reveal reveal-up delay-300"
+                style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.8);">A visual
+                journey tracking the beauty, spirituality, and infrastructure of the Jamia.</p>
+        </div>
+    </section>
+
+    <!-- Main Masonry Image Gallery -->
+    <section>
+        <div class="container">
+            <div class="masonry reveal reveal-up delay-100">
+
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80"
+                        alt="Building">
+                    <div class="overlay">
+                        <h4>Main Academic Block</h4>
+                    </div>
+                </div>
+
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=600&q=80"
+                        alt="Library">
+                    <div class="overlay">
+                        <h4>Central Library</h4>
+                    </div>
+                </div>
+
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=600&q=80"
+                        alt="Hostel">
+                    <div class="overlay">
+                        <h4>Hostel Corridors</h4>
+                    </div>
+                </div>
+
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1579759328227-2c9dd7f1696b?auto=format&fit=crop&w=600&q=80"
+                        alt="Architecture">
+                    <div class="overlay">
+                        <h4>Islamic Architecture</h4>
+                    </div>
+                </div>
+
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1590076215667-87ebdd6db09b?auto=format&fit=crop&w=600&q=80"
+                        alt="Classroom">
+                    <div class="overlay">
+                        <h4>Smart Classrooms</h4>
+                    </div>
+                </div>
+
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1590077428593-a55bb07ec4ce?auto=format&fit=crop&w=600&q=80"
+                        alt="Hall">
+                    <div class="overlay">
+                        <h4>Conference Hall</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section style="background-color: var(--primary-dark); color: white;">
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2 style="color: var(--secondary-color);">Featured Video</h2>
+                <p>Take a virtual guided tour of the campus.</p>
+            </div>
+
+            <div class="reveal reveal-up delay-200" style="max-width: 900px; margin: 0 auto;">
+                <div class="video-wrapper">
+                    <!-- Standard YouTube embed iframe styling -->
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+<script src="js/header.js"></script>
+</body>
+
+</html>
+
+
+
+

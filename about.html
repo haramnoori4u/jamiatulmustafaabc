@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Jamia Tul Mustafa Banat Razviya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-header {
+            background: linear-gradient(rgba(10, 54, 34, 0.8), rgba(10, 54, 34, 0.9)), url('https://images.unsplash.com/photo-1590076215667-87ebdd6db09b?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            padding: 150px 0 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header (Same as index) -->
+    <div id="app-header"></div>
+
+    <!-- Page Header -->
+    <section class="about-header">
+        <div class="container relative z-2">
+            <h1 class="arabic-text reveal reveal-up delay-100" style="font-size: 4rem; color: var(--secondary-color);">
+                جامعہ کے بارے میں</h1>
+            <h2 class="reveal reveal-up delay-200" style="font-size: 2.5rem; color: white;">History & Vision</h2>
+            <p class="reveal reveal-up delay-300" style="max-width: 600px; margin: 20px auto 0;">Discover the noble
+                journey, sacred mission, and core values of Jamia Tul Mustafa Banat Razviya.</p>
+        </div>
+    </section>
+
+    <!-- History & Mission -->
+    <section style="background-color: var(--bg-color);">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 60px; align-items: center;">
+                <div class="reveal reveal-left delay-200">
+                    <img src="https://images.unsplash.com/photo-1579759328227-2c9dd7f1696b?auto=format&fit=crop&q=80&w=800"
+                        alt="Islamic Architecture"
+                        style="width: 100%; border-radius: 20px; box-shadow: var(--shadow-hover);">
+                </div>
+                <div class="reveal reveal-right delay-300">
+                    <h2 style="font-size: 2rem; color: var(--primary-color); margin-bottom: 20px;">A Beacon of Light for
+                        Girls Education</h2>
+                    <p style="margin-bottom: 15px; color: var(--text-light);">Jamia Tul Mustafa Banat Razviya was
+                        established with a singular profound vision: to provide a nurturing, spiritually uplifting, and
+                        highly academic environment exclusively for girls. Located in the heart of Bareilly Sharif, the
+                        institution stands as a fortress of Ahle-Sunnat wal Jamaat teachings.</p>
+                    <p style="margin-bottom: 20px; color: var(--text-light);">Under the esteemed guidance of Mufti
+                        Muhammad Rizwan Danish Al-Qadri and strict supervision of Principal Haram Noori Barelvi, the
+                        Jamia focuses intensely on producing not just scholars, but women of exceptional character and
+                        moral fortitude.</p>
+
+                    <div style="display: flex; gap: 20px; margin-top: 30px;">
+                        <div
+                            style="flex: 1; background: var(--white); padding: 20px; border-left: 3px solid var(--secondary-color); border-radius: 10px; box-shadow: var(--shadow-soft);">
+                            <h4 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-bullseye"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Our Mission</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">To impart pristine Islamic and
+                                modern education while strictly adhering to the Shariah.</p>
+                        </div>
+                        <div
+                            style="flex: 1; background: var(--white); padding: 20px; border-left: 3px solid var(--secondary-color); border-radius: 10px; box-shadow: var(--shadow-soft);">
+                            <h4 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-eye"
+                                    style="color: var(--secondary-color); margin-right: 10px;"></i> Our Vision</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">To empower the daughters of the
+                                Ummah spiritually, academically, and morally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section style="background-color: var(--primary-light); color: white;">
+        <div class="container">
+            <div class="section-title reveal reveal-up">
+                <h2 style="color: white;">Our Core Principles</h2>
+                <p style="color: rgba(255,255,255,0.8);">What makes Jamia Tul Mustafa unique in its approach to
+                    education and upbringing.</p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px;">
+                <div class="feature-box reveal reveal-up delay-100"
+                    style="background: rgba(255,255,255,0.05); border-bottom-color: var(--secondary-color); color: white;">
+                    <i class="fas fa-heart feature-icon"></i>
+                    <h3 style="color: var(--secondary-color);">Tarbiyyah & Character</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Intensive focus on moral development, spiritual
+                        purification, and building a true Islamic persona.</p>
+                </div>
+                <div class="feature-box reveal reveal-up delay-200"
+                    style="background: rgba(255,255,255,0.05); border-bottom-color: var(--secondary-color); color: white;">
+                    <i class="fas fa-user-shield feature-icon"></i>
+                    <h3 style="color: var(--secondary-color);">Strict Parda System</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">A highly secure and completely segregated campus
+                        ensuring complete privacy and respect (Hijab/Niqab).</p>
+                </div>
+                <div class="feature-box reveal reveal-up delay-300"
+                    style="background: rgba(255,255,255,0.05); border-bottom-color: var(--secondary-color); color: white;">
+                    <i class="fas fa-dove feature-icon"></i>
+                    <h3 style="color: var(--secondary-color);">Peaceful Environment</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">A serene, distraction-free atmosphere highly conducive
+                        to deep study and spiritual reflection.</p>
+                </div>
+                <div class="feature-box reveal reveal-up delay-400"
+                    style="background: rgba(255,255,255,0.05); border-bottom-color: var(--secondary-color); color: white;">
+                    <i class="fas fa-book-open feature-icon"></i>
+                    <h3 style="color: var(--secondary-color);">Modern & Islamic Blended</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Providing essential modern education alongside the
+                        rigorous Dars-e-Nizami syllabus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Jamia Tul Mustafa Banat Razviya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/header.js"></script>
+</body>
+
+</html>
